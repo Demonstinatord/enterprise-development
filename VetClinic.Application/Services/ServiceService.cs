@@ -11,7 +11,7 @@ namespace VetClinic.Application.Services;
 /// <param name="serviceRepository">Репозиторий для работы с услугами</param>
 /// <param name="specializationRepository">Репозиторий специализаций</param>
 /// <param name="logger">Логгер</param>
-public class ServiceAppService(IRepository<Service> serviceRepository, IRepository<Specialization> specializationRepository, ILogger<ServiceAppService> logger) : IServiceAppService
+public class ServiceService(IRepository<Service> serviceRepository, IRepository<Specialization> specializationRepository, ILogger<ServiceService> logger) : IServiceAppService
 {
     ///<inheritdoc/>
     public async Task<List<ServiceDto>> GetAll()
@@ -39,7 +39,7 @@ public class ServiceAppService(IRepository<Service> serviceRepository, IReposito
     public async Task<ServiceDto> Create(ServiceCreateUpdateDto dto)
     {
         logger.LogInformation("Запрос: Запуск валидации связей для нового питомца '{Title}'.", dto.Title);
-        var spec = await specializationRepository.Get(dto.SpecializationId) ?? throw new Exception("Специализация не найдена");
+        var spec = await specializationRepository.Get(dto.SpecializationId) ?? throw new KeyNotFoundException("Специализация не найдена");
         var entity = new Service { Title = dto.Title, Price = dto.Price, SpecializationId = dto.SpecializationId, Specialization = spec };
         await serviceRepository.Create(entity);
         logger.LogInformation("Услуга успешно создана с названием {Title} и Id {Id}", entity.Title, entity.Id);
@@ -50,7 +50,7 @@ public class ServiceAppService(IRepository<Service> serviceRepository, IReposito
     public async Task<ServiceDto> Update(ServiceCreateUpdateDto dto, int id)
     {
         logger.LogInformation("Запрос: Обновление данных об услуге с Id {Id}", id);
-        var spec = await specializationRepository.Get(dto.SpecializationId) ?? throw new Exception("Специализация не найдена");
+        var spec = await specializationRepository.Get(dto.SpecializationId) ?? throw new KeyNotFoundException("Специализация не найдена");
         var entity = new Service { Id = id, Title = dto.Title, Price = dto.Price, SpecializationId = dto.SpecializationId, Specialization = spec };
         await serviceRepository.Update(entity);
         logger.LogInformation("Услуга с Id {id} успешно обновлена", id);

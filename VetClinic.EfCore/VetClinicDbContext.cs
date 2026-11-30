@@ -39,16 +39,6 @@ public class VetClinicDbContext(DbContextOptions options) : DbContext(options)
     public DbSet<Appointment> Appointments { get; set; }
 
     /// <inheritdoc />
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
-        if (!optionsBuilder.IsConfigured)
-        {
-            var connectionString = "Server=localhost;Database=vetclinicdb;User=root;Password=root;";
-            optionsBuilder.UseMySql(connectionString, new MySqlServerVersion(new Version(9, 7, 0)));
-        }
-    }
-
-    /// <inheritdoc />
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         var seeder = new VetClinicDataSeeder();

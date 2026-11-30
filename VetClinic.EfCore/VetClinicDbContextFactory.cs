@@ -13,10 +13,16 @@ public class VetClinicDbContextFactory : IDesignTimeDbContextFactory<VetClinicDb
     {
         var optionsBuilder = new DbContextOptionsBuilder<VetClinicDbContext>();
 
-        optionsBuilder.UseMySql(
-            "Server=localhost;Database=vetclinicdb;User=root;Password=design-time-only;",
-            new MySqlServerVersion(new Version(9, 7, 0))
-        );
+        optionsBuilder
+            .UseMySql
+            (
+                "Server=localhost;Database=vetclinicdb;User=root;Password=design-time-only;",
+                new MySqlServerVersion(new Version(9, 7, 0))
+            )
+            .UseSnakeCaseNamingConvention();
+
+
+
 
         return new VetClinicDbContext(optionsBuilder.Options);
     }

@@ -10,7 +10,7 @@ namespace VetClinic.Application.Services;
 /// </summary>
 /// <param name="breedRepository">Репозиторий для работы с породами животных </param>
 /// <param name="logger">Логгер </param>
-public class BreedAppService(IRepository<Breed> breedRepository, ILogger<BreedAppService> logger) : IBreedAppService
+public class BreedService(IRepository<Breed> breedRepository, ILogger<BreedService> logger) : IBreedAppService
 {
     ///<inheritdoc/>
     public async Task<List<BreedDto>> GetAll()

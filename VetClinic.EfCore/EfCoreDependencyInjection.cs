@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using VetClinic.Domain.Entities;
 using VetClinic.Domain.Interfaces;
@@ -20,7 +21,7 @@ public static class EfCoreDependencyInjection
     public static IHostApplicationBuilder AddEfCoreDataLayer(this IHostApplicationBuilder builder, string connectionName = "vetclinicdb")
     {
         // Автоматически подключает VetClinicDbContext к контейнеру MySQL из Aspire
-        builder.AddMySqlDbContext<VetClinicDbContext>(connectionName);
+        builder.AddMySqlDbContext<VetClinicDbContext>(connectionName, configureDbContextOptions: options => { options.UseSnakeCaseNamingConvention(); });
 
         // Регистрация базовых справочников и сущностей
         builder.Services.AddScoped<IRepository<Owner>, EfOwnerRepository>();

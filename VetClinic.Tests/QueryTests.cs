@@ -6,7 +6,7 @@ namespace VetClinic.Tests;
 /// <summary>
 /// Класс, имитирующий linq запросы к домену
 /// </summary>
-public class ClinicDomainTests(VetClinicFixture fixture, ITestOutputHelper output) : IClassFixture<VetClinicFixture>
+public class QueryTests(VetClinicFixture fixture, ITestOutputHelper output) : IClassFixture<VetClinicFixture>
 {
     /// <summary>
     /// Функция, которая распечатывает всех ветеринаров

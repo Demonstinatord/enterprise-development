@@ -4,6 +4,8 @@ using System.Text.Json.Serialization;
 using VetClinic.Application;
 using VetClinic.EfCore;
 using VetClinic.ServiceDefaults;
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();

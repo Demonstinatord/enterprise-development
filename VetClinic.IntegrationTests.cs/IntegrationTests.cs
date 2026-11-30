@@ -1,5 +1,7 @@
 ﻿using System.Net;
 using System.Net.Http.Json;
+using System.Runtime.CompilerServices;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using VetClinic.Application.Contracts.Appointments;
@@ -7,14 +9,26 @@ using VetClinic.Application.Contracts.Owners;
 using VetClinic.Application.Contracts.Pets;
 using VetClinic.Application.Contracts.Vets;
 using VetClinic.Domain.Shared.Enums;
-using VetClinic.Tests.Fixtures;
+using VetClinic.IntegrationTests.Fixtures;
+namespace VetClinic.IntegrationTests;
 
-namespace VetClinic.Tests;
+/// <summary>
+/// Класс для смены кодировки консоли
+/// </summary>
+internal static class TestEncodingInitializer
+{
+    [ModuleInitializer]
+    internal static void Init()
+    {
+        Console.OutputEncoding = Encoding.UTF8;
+        Console.InputEncoding = Encoding.UTF8;
+    }
+}
 
 /// <summary>
 /// Сквозные интеграционные тесты REST API поверх реальной базы данных MySQL в Docker.
 /// </summary>
-public class VetClinicIntegrationTests(VetClinicAspireFixture fixture) : IClassFixture<VetClinicAspireFixture>
+public class IntegrationTests(VetClinicAspireFixture fixture) : IClassFixture<VetClinicAspireFixture>
 {
     private static readonly JsonSerializerOptions _jsonOptions = new(JsonSerializerDefaults.Web)
     {

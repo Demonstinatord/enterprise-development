@@ -10,7 +10,7 @@ namespace VetClinic.Application.Services;
 /// </summary>
 /// <param name="ownerRepository">Репозиторий для работы с данными владельцев </param>
 /// <param name="logger">Логгер </param>
-public class OwnerAppService(IRepository<Owner> ownerRepository, ILogger<OwnerAppService> logger) : IOwnerAppService
+public class OwnerService(IRepository<Owner> ownerRepository, ILogger<OwnerService> logger) : IOwnerAppService
 {
     ///<inheritdoc/>
     public async Task<List<OwnerDto>> GetAll()

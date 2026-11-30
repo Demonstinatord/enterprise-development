@@ -6,7 +6,7 @@ namespace VetClinic.Tests;
 /// <summary>
 /// Класс отвечающий за тестирование связности домена
 /// </summary>
-public class ClinicIntegrityTests(VetClinicFixture fixture) : IClassFixture<VetClinicFixture>
+public class DomainTests(VetClinicFixture fixture) : IClassFixture<VetClinicFixture>
 {
     /// <summary>
     /// Функция, проверяющая, заполнено ли поле владельца и животного и

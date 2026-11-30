@@ -12,10 +12,10 @@ namespace VetClinic.Application.Services;
 /// <param name="specializationRepository">Репозиторий специализаций</param>
 /// <param name="logger">Логгер</param>
 
-public class VetAppService(
+public class VetService(
     IVetRepository vetRepository,
     IRepository<Specialization> specializationRepository,
-    ILogger<VetAppService> logger) : IVetAppService
+    ILogger<VetService> logger) : IVetAppService
 {
     ///<inheritdoc/>
     public async Task<List<VetDto>> GetAll()

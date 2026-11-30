@@ -14,12 +14,12 @@ namespace VetClinic.Application.Services;
 /// <param name="vetRepository">Репозиторий врачей для проверки существования специалиста.</param>
 /// <param name="serviceRepository">Репозиторий услуг для получения актуальной стоимости и названия процедуры.</param>
 /// <param name="logger">Логгер</param>
-public class AppointmentAppService(
+public class AppointmentService(
     IAppointmentRepository appointmentRepository,
     IRepository<Pet> petRepository,
     IRepository<Vet> vetRepository,
     IRepository<Service> serviceRepository,
-    ILogger<AppointmentAppService> logger) : IAppointmentAppService
+    ILogger<AppointmentService> logger) : IAppointmentAppService
 {
     ///<inheritdoc/>
     public async Task<List<AppointmentDto>> GetAll()

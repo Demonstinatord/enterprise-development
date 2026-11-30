@@ -2,8 +2,7 @@
 using Aspire.Hosting.ApplicationModel;
 using Aspire.Hosting.Testing;
 using Microsoft.Extensions.DependencyInjection;
-
-namespace VetClinic.Tests.Fixtures;
+namespace VetClinic.IntegrationTests.Fixtures;
 
 /// <summary>
 /// Фикстура для однократного поднятия оркестратора Aspire и контейнера MySQL на время выполнения интеграционных тестов
@@ -24,9 +23,9 @@ public class VetClinicAspireFixture : IAsyncLifetime
 
         _app = await appHost.BuildAsync();
         await _app.StartAsync();
-
+        using var cts = new CancellationTokenSource(TimeSpan.FromMinutes(3));
         var notificationService = _app.Services.GetRequiredService<ResourceNotificationService>();
-        await notificationService.WaitForResourceHealthyAsync("vetclinic-api");
+        await notificationService.WaitForResourceHealthyAsync("vetclinic-api", cts.Token);
 
         using var defaultClient = _app.CreateHttpClient("vetclinic-api");
         var baseAddress = defaultClient.BaseAddress;

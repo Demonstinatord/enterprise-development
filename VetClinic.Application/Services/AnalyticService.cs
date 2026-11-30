@@ -10,7 +10,13 @@ using VetClinic.Domain.Interfaces;
 using VetClinic.Domain.Shared.Enums;
 
 namespace VetClinic.Application.Services;
-
+/// <summary>
+/// Сервис, отвечающий за реализацию сложных аналитических запросов.
+/// </summary>
+/// <param name="petRepository"> Репозиторий питомцев. </param>
+/// <param name="vetRepository"> Репозиторий ветеринаров. </param>
+/// <param name="appointmentRepository"> Репозиторий записей на приём. </param>
+/// <param name="logger"> Логгер. </param>
 public class AnalyticService(
     IRepository<Pet> petRepository,
     IVetRepository vetRepository,

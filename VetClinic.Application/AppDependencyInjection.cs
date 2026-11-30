@@ -23,13 +23,13 @@ public static class ApplicationDependencyInjection
     /// <returns>Обновленная коллекция сервисов</returns>
     public static IServiceCollection AddApplicationLayer(this IServiceCollection services)
     {
-        services.AddScoped<ISpecializationAppService, SpecializationAppService>();
-        services.AddScoped<IBreedAppService, BreedAppService>();
-        services.AddScoped<IOwnerAppService, OwnerAppService>();
-        services.AddScoped<IPetAppService, PetAppService>();
-        services.AddScoped<IVetAppService, VetAppService>();
-        services.AddScoped<IServiceAppService, ServiceAppService>();
-        services.AddScoped<IAppointmentAppService, AppointmentAppService>();
+        services.AddScoped<ISpecializationAppService, SpecializationService>();
+        services.AddScoped<IBreedAppService, BreedService>();
+        services.AddScoped<IOwnerAppService, OwnerService>();
+        services.AddScoped<IPetAppService, PetService>();
+        services.AddScoped<IVetAppService, VetService>();
+        services.AddScoped<IServiceAppService, ServiceService>();
+        services.AddScoped<IAppointmentAppService, AppointmentService>();
         services.AddScoped<IAnalyticService, AnalyticService>();
 
         return services;
