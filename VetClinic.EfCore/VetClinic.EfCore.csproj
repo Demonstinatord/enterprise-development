@@ -7,7 +7,7 @@
   </PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Aspire.Pomelo.EntityFrameworkCore.MySql" Version="9.1.0" />
+		<PackageReference Include="Aspire.Pomelo.EntityFrameworkCore.MySql" Version="13.5.4" />
 		<PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="9.0.0" />
 		<PackageReference Include="EFCore.NamingConventions" Version="9.0.0" />
 

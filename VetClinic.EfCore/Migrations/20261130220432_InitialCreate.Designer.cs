@@ -12,7 +12,7 @@ using VetClinic.EfCore;
 namespace VetClinic.EfCore.Migrations
 {
     [DbContext(typeof(VetClinicDbContext))]
-    [Migration("20261130152934_InitialCreate")]
+    [Migration("20261130220432_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

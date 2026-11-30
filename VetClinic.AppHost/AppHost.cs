@@ -13,7 +13,7 @@ var mysql = builder.AddMySql("mysql")
 var vetDb = mysql.AddDatabase("vetclinicdb");
 
 // Передаем ссылку на БД
-builder.AddDotnetProject("vetclinic-api", "../VetClinic.Api.Host/VetClinic.Api.Host.csproj")
+builder.AddProject("vetclinic-api", "../VetClinic.Api.Host/VetClinic.Api.Host.csproj")
     .WithReference(vetDb)
     .WaitFor(vetDb);
 
