@@ -41,6 +41,8 @@ public interface IAnalyticService
     /// Ищет приемы за текущий месяц, проходящие в выбранном кабинете
     /// </summary>
     /// <param name="roomNumber">Интересуемый кабинет</param>
+    /// <param name="Month">Интересуемый месяц</param>
+    /// <param name="Year">Интересуемый год</param>
     /// <returns>Список записей на приём</returns>
     public Task<List<AppointmentDto>> GetAllAppointmentsForCurrentMonthByRoom(int roomNumber, int Month, int Year);
 }
