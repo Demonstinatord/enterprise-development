@@ -19,7 +19,7 @@ public class AppointmentService(
     IRepository<Pet> petRepository,
     IRepository<Vet> vetRepository,
     IRepository<Service> serviceRepository,
-    ILogger<AppointmentService> logger) : IAppointmentAppService
+    ILogger<AppointmentService> logger) : IAppointmentService
 {
     ///<inheritdoc/>
     public async Task<List<AppointmentDto>> GetAll()

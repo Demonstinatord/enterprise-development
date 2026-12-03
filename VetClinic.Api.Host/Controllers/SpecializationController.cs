@@ -7,5 +7,5 @@ namespace VetClinic.Api.Host.Controllers;
 /// </summary>
 /// <param name="service">Сервис управления специализациями</param>
 /// <param name="logger">Логгер контроллера специализаций</param>
-public class SpecializationController(ISpecializationAppService service, ILogger<SpecializationController> logger)
+public class SpecializationController(ISpecializationService service, ILogger<SpecializationController> logger)
     : CrudControllerBase<SpecializationDto, SpecializationCreateUpdateDto, int>(service, logger);

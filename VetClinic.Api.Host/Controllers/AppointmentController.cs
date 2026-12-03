@@ -7,7 +7,7 @@ namespace VetClinic.Api.Host.Controllers;
 /// </summary>
 /// <param name="service">Сервис управления приемами</param>
 /// <param name="logger">Логгер контроллера приемов</param>
-public class AppointmentController(IAppointmentAppService service, ILogger<AppointmentController> logger)
+public class AppointmentController(IAppointmentService service, ILogger<AppointmentController> logger)
     : CrudControllerBase<AppointmentDto, AppointmentCreateUpdateDto, int>(service, logger)
 {
     /// <summary>

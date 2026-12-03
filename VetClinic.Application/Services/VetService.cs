@@ -15,7 +15,7 @@ namespace VetClinic.Application.Services;
 public class VetService(
     IVetRepository vetRepository,
     IRepository<Specialization> specializationRepository,
-    ILogger<VetService> logger) : IVetAppService
+    ILogger<VetService> logger) : IVetService
 {
     ///<inheritdoc/>
     public async Task<List<VetDto>> GetAll()

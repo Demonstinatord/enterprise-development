@@ -16,7 +16,7 @@ public class PetService(
     IRepository<Pet> petRepository,
     IRepository<Breed> breedRepository,
     IRepository<Owner> ownerRepository,
-    ILogger<PetService> logger) : IPetAppService
+    ILogger<PetService> logger) : IPetService
 {
     ///<inheritdoc/>
     public async Task<List<PetDto>> GetAll()

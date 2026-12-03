@@ -11,7 +11,7 @@ namespace VetClinic.Application.Services;
 /// <param name="serviceRepository">Репозиторий для работы с услугами</param>
 /// <param name="specializationRepository">Репозиторий специализаций</param>
 /// <param name="logger">Логгер</param>
-public class ServiceService(IRepository<Service> serviceRepository, IRepository<Specialization> specializationRepository, ILogger<ServiceService> logger) : IServiceAppService
+public class ServiceService(IRepository<Service> serviceRepository, IRepository<Specialization> specializationRepository, ILogger<ServiceService> logger) : IServiceService
 {
     ///<inheritdoc/>
     public async Task<List<ServiceDto>> GetAll()

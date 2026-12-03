@@ -3,7 +3,7 @@ namespace VetClinic.Application.Contracts.Appointments;
 /// <summary>
 /// Интерфейс прикладного сервиса для управления журналом записи на приемы
 /// </summary>
-public interface IAppointmentAppService : IApplicationService<AppointmentDto, AppointmentCreateUpdateDto, int>
+public interface IAppointmentService : IApplicationService<AppointmentDto, AppointmentCreateUpdateDto, int>
 {
     /// <summary>
     /// Извлекает полную историю посещений клиники для конкретного питомца

@@ -8,7 +8,7 @@ namespace VetClinic.Api.Host.Controllers;
 /// </summary>
 /// <param name="service">Сервис управления питомцами</param>
 /// <param name="logger">Логгер контроллера питомцев</param>
-public class PetController(IPetAppService service, ILogger<PetController> logger)
+public class PetController(IPetService service, ILogger<PetController> logger)
     : CrudControllerBase<PetDto, PetCreateUpdateDto, int>(service, logger)
 {
     /// <summary>
