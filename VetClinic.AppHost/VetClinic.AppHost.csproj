@@ -5,6 +5,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+	<NoWarn>$(NoWarn);ASPIRE010</NoWarn>
     <UserSecretsId>aba4328a-cbba-4080-8e4f-bf2a0712e83d</UserSecretsId>
   </PropertyGroup>
 
