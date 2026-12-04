@@ -47,7 +47,7 @@ public class VetService(
         if (spec == null)
         {
             logger.LogError("Ошибка создания: Специализация с Id {Id} не найдена.", dto.SpecializationId);
-            throw new Exception("Специализация не найдена");
+            throw new KeyNotFoundException("Специализация не найдена");
         }
 
         var entity = new Vet
@@ -73,7 +73,7 @@ public class VetService(
         if (spec == null)
         {
             logger.LogError("Ошибка обновления: Специализация с Id {Id} не найдена для врача с Id {VetId}.", dto.SpecializationId, id);
-            throw new Exception("Специализация не найдена");
+            throw new KeyNotFoundException("Специализация не найдена");
         }
 
         var entity = new Vet
