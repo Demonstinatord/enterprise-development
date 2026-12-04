@@ -34,4 +34,4 @@ jobs:
         run: dotnet run --project ./VetClinic.Tests/VetClinic.Tests.csproj --no-build -c Release
       
       - name: Integration Test
-        run: dotnet run --project ./VetClinic.Tests/VetClinic.IntegrationTests.csproj --no-build -c Release
+        run: dotnet run --project ./VetClinic.IntegrationTests/VetClinic.IntegrationTests.csproj --no-build -c Release
