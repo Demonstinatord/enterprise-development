@@ -11,7 +11,7 @@ namespace VetClinic.EfCore.Repositories;
 public class EfOwnerRepository(VetClinicDbContext context) : IRepository<Owner>
 {
     /// <inheritdoc />
-    public Task<List<Owner>> GetAll() => context.Owners.ToListAsync();
+    public Task<List<Owner>> GetAll() => context.Owners.OrderBy(o => o.Id).ToListAsync();
 
     /// <inheritdoc />
     public Task<Owner?> Get(int id) => context.Owners.FirstOrDefaultAsync(x => x.Id == id);

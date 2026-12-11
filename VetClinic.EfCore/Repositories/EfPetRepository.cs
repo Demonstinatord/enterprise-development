@@ -15,6 +15,7 @@ public class EfPetRepository(VetClinicDbContext context) : IRepository<Pet>
         context.Pets
             .Include(x => x.Breed)
             .Include(x => x.Owner)
+            .OrderBy(p => p.Id)
             .ToListAsync();
 
     /// <inheritdoc />

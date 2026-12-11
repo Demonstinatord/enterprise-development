@@ -9,6 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Aspire.NATS.Net" Version="13.5.4" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
 	<PackageReference Include="Scalar.AspNetCore" Version="2.18.5" />
 	
@@ -17,6 +18,7 @@
     <ProjectReference Include="..\VetClinic.EfCore\VetClinic.EfCore.csproj" />
     <ProjectReference Include="..\VetClinic.InMemory\VetClinic.InMemory.csproj" />
     <ProjectReference Include="..\VetClinic.ServiceDefaults\VetClinic.ServiceDefaults.csproj" />
+	<ProjectReference Include="..\VetClinic.NATS\VetClinic.Nats.csproj" />
   </ItemGroup>
 
 </Project>

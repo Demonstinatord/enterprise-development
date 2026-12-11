@@ -3,6 +3,7 @@ using Scalar.AspNetCore;
 using System.Text.Json.Serialization;
 using VetClinic.Application;
 using VetClinic.EfCore;
+using VetClinic.Nats;
 using VetClinic.ServiceDefaults;
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
@@ -21,6 +22,10 @@ builder.Services.AddOpenApi();
 // Подключаем MySQL + EF Core через клиентскую интеграцию Aspire
 builder.AddEfCoreDataLayer("vetclinicdb");
 builder.Services.AddApplicationLayer();
+
+builder.AddNatsClient("nats");
+builder.AddNatsJetStream();
+builder.Services.AddHostedService<VetClinicNatsConsumer>();
 
 var app = builder.Build();
 

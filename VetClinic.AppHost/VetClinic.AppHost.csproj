@@ -12,12 +12,14 @@
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.AppHost" Version="13.5.4" />
     <PackageReference Include="Aspire.Hosting.MySql" Version="13.5.4" />
+	<PackageReference Include="Aspire.Hosting.Nats" Version="13.5.4" />
 	<PackageReference Include="MySqlConnector" Version="2.6.2" />
 	<PackageReference Include="StreamJsonRpc" Version="2.26.150" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\VetClinic.Api.Host\VetClinic.Api.Host.csproj" />
+    <ProjectReference Include="..\VetClinic.Generator.Host\VetClinic.Generator.Host.csproj" />
   </ItemGroup>
 
 </Project>

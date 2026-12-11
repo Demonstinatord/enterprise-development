@@ -11,7 +11,7 @@ namespace VetClinic.EfCore.Repositories;
 public class EfBreedRepository(VetClinicDbContext context) : IRepository<Breed>
 {
     /// <inheritdoc />
-    public Task<List<Breed>> GetAll() => context.Breeds.ToListAsync();
+    public Task<List<Breed>> GetAll() => context.Breeds.OrderBy(b => b.Id).ToListAsync();
 
     /// <inheritdoc />
     public Task<Breed?> Get(int id) => context.Breeds.FirstOrDefaultAsync(x => x.Id == id);

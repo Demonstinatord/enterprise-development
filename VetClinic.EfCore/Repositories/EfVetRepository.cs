@@ -13,7 +13,7 @@ public class EfVetRepository(VetClinicDbContext context) : IVetRepository
 {
     /// <inheritdoc />
     public Task<List<Vet>> GetAll() =>
-        context.Vets.Include(x => x.Specialization).ToListAsync();
+        context.Vets.Include(x => x.Specialization).OrderBy(v => v.Id).ToListAsync();
 
     /// <inheritdoc />
     public Task<Vet?> Get(int id) =>

@@ -17,6 +17,7 @@ public class EfAppointmentRepository(VetClinicDbContext context) : IAppointmentR
             .Include(x => x.Pet).ThenInclude(p => p.Owner)
             .Include(x => x.Vet).ThenInclude(v => v.Specialization)
             .Include(x => x.Service)
+            .OrderBy(a => a.Id)
             .ToListAsync();
 
     /// <inheritdoc />
@@ -73,5 +74,6 @@ public class EfAppointmentRepository(VetClinicDbContext context) : IAppointmentR
             .Include(x => x.Vet)
             .Include(x => x.Service)
             .Where(a => a.PetId == petId)
+            .OrderBy(a => a.Id)
             .ToListAsync();
 }

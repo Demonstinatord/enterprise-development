@@ -12,7 +12,7 @@ public class EfServiceRepository(VetClinicDbContext context) : IRepository<Servi
 {
     /// <inheritdoc />
     public Task<List<Service>> GetAll() =>
-        context.Services.Include(x => x.Specialization).ToListAsync();
+        context.Services.Include(x => x.Specialization).OrderBy(s => s.Id).ToListAsync();
 
     /// <inheritdoc />
     public Task<Service?> Get(int id) =>

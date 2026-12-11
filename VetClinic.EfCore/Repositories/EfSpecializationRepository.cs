@@ -11,7 +11,7 @@ namespace VetClinic.EfCore.Repositories;
 public class EfSpecializationRepository(VetClinicDbContext context) : IRepository<Specialization>
 {
     /// <inheritdoc />
-    public Task<List<Specialization>> GetAll() => context.Specializations.ToListAsync();
+    public Task<List<Specialization>> GetAll() => context.Specializations.OrderBy(s => s.Id).ToListAsync();
 
     /// <inheritdoc />
     public Task<Specialization?> Get(int id) => context.Specializations.FirstOrDefaultAsync(x => x.Id == id);
