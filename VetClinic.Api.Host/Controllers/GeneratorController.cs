@@ -46,9 +46,9 @@ public class GeneratorController(
 
             return Accepted(new { Message = $"Команда на генерацию {count} записей отправлена в NATS." });
         }
-        catch (NatsException ex)
+        catch (NatsException exception)
         {
-            logger.LogError(ex, "Ошибка брокера NATS при отправке команды генерации в тему {Subject}", _requestSubject);
+            logger.LogError(exception, "Ошибка брокера NATS при отправке команды генерации в тему {Subject}", _requestSubject);
             return StatusCode(StatusCodes.Status503ServiceUnavailable, "Брокер сообщений NATS временно недоступен.");
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
@@ -56,9 +56,9 @@ public class GeneratorController(
             logger.LogWarning("Запрос на генерацию {Count} записей был отменён клиентом", count);
             return StatusCode(StatusCodes.Status499ClientClosedRequest);
         }
-        catch (Exception ex)
+        catch (Exception exception)
         {
-            logger.LogError(ex, "Непредвиденная ошибка при отправке команды генерации {Count} записей", count);
+            logger.LogError(exception, "Непредвиденная ошибка при отправке команды генерации {Count} записей", count);
             return StatusCode(StatusCodes.Status500InternalServerError);
         }
     }

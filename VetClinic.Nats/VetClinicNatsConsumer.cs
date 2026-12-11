@@ -12,10 +12,10 @@ namespace VetClinic.Nats;
 /// <summary>
 /// Фоновый подписчик NATS JetStream, сохраняющий сгенерированные приёмные листы в базу данных
 /// </summary>
-/// <param name="jscontext"></param>
-/// <param name="configuration"></param>
-/// <param name="scopeFactory"></param>
-/// <param name="logger"></param>
+/// <param name="jscontext">Контекст NATS JetStream для работы с потоками и потребителями</param>
+/// <param name="configuration">Конфигурация приложения</param>
+/// <param name="scopeFactory">Фабрика для создания области видимости при работе со Scoped-сервисами</param>
+/// <param name="logger">Логгер</param>
 public class VetClinicNatsConsumer(
     INatsJSContext jscontext,
     IConfiguration configuration,
@@ -30,7 +30,11 @@ public class VetClinicNatsConsumer(
 
     private readonly string _consumerName = configuration.GetSection("Nats")["ConsumerName"]
         ?? "vetclinic-api-consumer";
-
+    /// <summary>
+    /// Запускает фоновый цикл прослушивания потока NATS JetStream, вычитывает пачки сгенерированных приёмных листов и сохраняет их в базу данных
+    /// </summary>
+    /// <param name="stoppingToken">Токен отмены для корректной остановки фонового процесса</param>
+    /// <returns>Задача, представляющая асинхронное выполнение фонового обработчика</returns>
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         var stream = await jscontext.CreateOrUpdateStreamAsync(

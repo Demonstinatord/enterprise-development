@@ -1,7 +1,9 @@
 ﻿using Bogus;
 
 namespace VetClinic.Generator.Generator;
-
+/// <summary>
+/// Класс, который хранит данные для фейкера
+/// </summary>
 public static class AppointmentGeneratorExtensions
 {
     private static readonly string[] _diagnoses =

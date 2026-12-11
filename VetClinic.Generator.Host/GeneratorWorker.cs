@@ -4,10 +4,10 @@ namespace VetClinic.Generator.Host;
 /// <summary>
 /// Обработчик входящих запросов на генерацию данных
 /// </summary>
-/// <param name="connection">Подключение к </param>
-/// <param name="scopeFactory"></param>
-/// <param name="configuration"></param>
-/// <param name="logger"></param>
+/// <param name="connection">Подключение к брокеру сообщений NATS</param>
+/// <param name="scopeFactory">Фабрика для создания области видимости</param>
+/// <param name="configuration">Конфигурация приложения</param>
+/// <param name="logger">Логгер</param>
 public class GeneratorCommandWorker(
     INatsConnection connection,
     IServiceScopeFactory scopeFactory,
