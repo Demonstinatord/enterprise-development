@@ -23,6 +23,7 @@ builder.Services.AddOpenApi();
 builder.AddEfCoreDataLayer("vetclinicdb");
 builder.Services.AddApplicationLayer();
 
+// Подключаем NATS JetStream
 builder.AddNatsClient("nats");
 builder.AddNatsJetStream();
 builder.Services.AddHostedService<VetClinicNatsConsumer>();

@@ -2,8 +2,7 @@ name: Tests
 
 on:
   push:
-    branches:
-      - lab3
+    branches: [main, "lab*"]
   pull_request:
     branches:
       - main

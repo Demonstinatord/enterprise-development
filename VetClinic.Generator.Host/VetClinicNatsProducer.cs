@@ -10,8 +10,8 @@ namespace VetClinic.Generator.Host;
 /// Имплементация для отправки контрактов через поток NATS JetStream
 /// </summary>
 /// <param name="configuration">Конфигурация</param>
-/// <param name="connection"></param>
-/// <param name="logger"></param>
+/// <param name="connection">Подключение к брокеру сообщений</param>
+/// <param name="logger">Логгер</param>
 public class VetClinicNatsProducer(
     IConfiguration configuration,
     INatsConnection connection,
