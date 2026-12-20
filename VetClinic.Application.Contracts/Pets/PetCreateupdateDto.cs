@@ -1,7 +1,7 @@
 ﻿using VetClinic.Domain.Shared.Enums;
 
 namespace VetClinic.Application.Contracts.Pets;
-
+/// пустая строчка для создания изменения в файлике (авось сработает)
 /// <summary>
 /// DTO входящих данных для создания записи или изменения уже существующей записи о питомце 
 /// </summary>
