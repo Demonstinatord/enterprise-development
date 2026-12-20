@@ -1,7 +1,7 @@
-﻿using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using NATS.Client.JetStream;
 using NATS.Client.JetStream.Models;
 using System.Text.Json;
@@ -18,17 +18,17 @@ namespace VetClinic.Nats;
 /// <param name="logger">Логгер</param>
 public class VetClinicNatsConsumer(
     INatsJSContext jscontext,
-    IConfiguration configuration,
+    IOptions<NatsOptions> options,
     IServiceScopeFactory scopeFactory,
     ILogger<VetClinicNatsConsumer> logger) : BackgroundService
 {
-    private readonly string _streamName = configuration.GetSection("Nats")["StreamName"]
+    private readonly string _streamName = options.Value.StreamName
         ?? throw new KeyNotFoundException("StreamName section of Nats is missing");
 
-    private readonly string _subjectName = configuration.GetSection("Nats")["SubjectName"]
+    private readonly string _subjectName = options.Value.SubjectName
         ?? throw new KeyNotFoundException("SubjectName section of Nats is missing");
 
-    private readonly string _consumerName = configuration.GetSection("Nats")["ConsumerName"]
+    private readonly string _consumerName = options.Value.ConsumerName
         ?? "vetclinic-api-consumer";
     /// <summary>
     /// Запускает фоновый цикл прослушивания потока NATS JetStream, вычитывает пачки сгенерированных приёмных листов и сохраняет их в базу данных

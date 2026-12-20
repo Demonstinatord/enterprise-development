@@ -27,6 +27,8 @@ builder.Services.AddApplicationLayer();
 builder.AddNatsClient("nats");
 builder.AddNatsJetStream();
 builder.Services.AddHostedService<VetClinicNatsConsumer>();
+builder.Services.Configure<NatsOptions>(
+    builder.Configuration.GetSection(NatsOptions.SectionName));
 
 var app = builder.Build();
 

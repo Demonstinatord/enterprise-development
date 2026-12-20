@@ -21,9 +21,6 @@ public class VetClinicDbContextFactory : IDesignTimeDbContextFactory<VetClinicDb
             )
             .UseSnakeCaseNamingConvention();
 
-
-
-
         return new VetClinicDbContext(optionsBuilder.Options);
     }
 }
