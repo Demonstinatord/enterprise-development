@@ -20,6 +20,8 @@
   <ItemGroup>
     <ProjectReference Include="..\VetClinic.Api.Host\VetClinic.Api.Host.csproj" />
     <ProjectReference Include="..\VetClinic.Generator.Host\VetClinic.Generator.Host.csproj" />
+	<ProjectReference Include="..\VetClinic.Wasm\VetClinic.Wasm.csproj" />
+
   </ItemGroup>
 
 </Project>

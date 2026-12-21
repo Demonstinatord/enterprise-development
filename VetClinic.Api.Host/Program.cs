@@ -30,7 +30,20 @@ builder.Services.AddHostedService<VetClinicNatsConsumer>();
 builder.Services.Configure<NatsOptions>(
     builder.Configuration.GetSection(NatsOptions.SectionName));
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("WasmPolicy", policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
 var app = builder.Build();
+
+app.UseCors("WasmPolicy");
+
 
 // Автоматически создаем таблицы и заливаем данные из HasData в контейнер MySQL
 using (var scope = app.Services.CreateScope())

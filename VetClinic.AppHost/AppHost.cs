@@ -22,7 +22,7 @@ var vetDb = mysql.AddDatabase("vetclinicdb");
 
 // добавляем брокер сообщений 
 var nats = builder.AddNats("nats").WithJetStream();
-builder.AddProject<Projects.VetClinic_Api_Host>("vetclinic-api")
+var api = builder.AddProject<Projects.VetClinic_Api_Host>("vetclinic-api")
     .WithReference(vetDb)
     .WithReference(nats)
     .WithEnvironment("Nats__RequestSubject", natsRequestSubject)
@@ -41,6 +41,10 @@ builder.AddProject<Projects.VetClinic_Generator_Host>("vetclinic-generator")
     .WithEnvironment("Generator__MaxCount", maxCount)
     .WithEnvironment("Generator__WaitTime", waitTime)
     .WaitFor(nats);
+
+builder.AddProject<Projects.VetClinic_Wasm>("vetclinic-wasm")
+    .WithReference(api)
+    .WaitFor(api);
 
 
 builder.Build().Run();
